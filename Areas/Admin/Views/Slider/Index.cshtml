@@ -1,0 +1,28 @@
+﻿@model List<Slider>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th scope="col">Id</th>
+            <th scope="col">Title</th>
+            <th scope="col">Description</th>
+            <th scope="col">ImagePath</th>
+            <th scope="col">OfferPercentage</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(Slider slider in Model)
+        {
+            <tr>
+                <th scope="row">@slider.Id</th>
+                <td>@slider.Title</td>
+                <td>@slider.Description</td>
+                <td>@slider.ImagePath</td>
+                <td>@slider.OfferPercentage</td>
+
+            </tr>
+            
+        }
+    </tbody>
+</table>
