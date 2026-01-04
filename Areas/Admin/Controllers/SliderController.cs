@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Pronia.Contexts;
+using Pronia.Models;
 using System.Threading.Tasks;
 
 namespace Pronia.Areas.Admin.Controllers
@@ -11,7 +12,40 @@ namespace Pronia.Areas.Admin.Controllers
         public async Task<IActionResult> Index()
         {
             var sliders = await _context.Sliders.ToListAsync();
+            return View(sliders);
+        }
+
+        [HttpGet]
+        public IActionResult Create()
+        {
             return View();
         }
+
+        [HttpPost]
+        public async Task<IActionResult> Create(Slider slider)
+        {
+            if (!ModelState.IsValid){
+                return View();
+            }
+            
+
+            await _context.Sliders.AddAsync(slider);
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction(nameof(Index));
+        }
+        public async Task<IActionResult> Delete(int id)
+        {
+            var slider = await _context.Sliders.FindAsync(id);
+
+            if (slider is null)
+            {
+                return NotFound();
+            }
+            _context.Sliders.Remove(slider);
+            await _context.SaveChangesAsync();
+            return RedirectToAction(nameof(Index));
+        }
     }
+
 }
