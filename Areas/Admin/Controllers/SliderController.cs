@@ -22,7 +22,7 @@ namespace Pronia.Areas.Admin.Controllers
         }
 
         [HttpPost]
-        //[ValidateAntiForgeryToken]
+
         public async Task<IActionResult> Create(Slider slider)
         {
             if (!ModelState.IsValid){
@@ -60,7 +60,7 @@ namespace Pronia.Areas.Admin.Controllers
         }
 
         [HttpPost]
-        //[ValidateAntiForgeryToken]
+
         public async Task<IActionResult> Update(Slider slider)
         {
             if(!ModelState.IsValid) { 
