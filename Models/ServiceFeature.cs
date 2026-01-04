@@ -1,10 +1,14 @@
-﻿namespace Pronia.Models
+﻿using Pronia.Models.Common;
+using System.ComponentModel.DataAnnotations;
+
+namespace Pronia.Models
 {
-    public class ServiceFeature
+    public class ServiceFeature:BaseEntity
     {
-        public int Id { get; set; }
-        public string Title { get; set; }
-        public string Description { get; set; }
-        public string IconPath { get; set; }
+    
+        public string Title { get; set; } = null!;
+        public string? Description { get; set; }
+        [Required]
+        public string IconPath { get; set; } = null!;
     }
 }

@@ -3,6 +3,7 @@
 namespace Pronia.Areas.Admin.Controllers
 {
     [Area("Admin")]
+    [ValidateAntiForgeryToken]
     public class DashboardController : Controller
     {
         public IActionResult Index()
